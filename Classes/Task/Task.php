@@ -26,8 +26,9 @@ class Task extends AbstractTask {
          $delhistorie = $this->deleteDeletedHistorie();
          $deloldhistorie = $this->deleteOldHistorie();
          $delfilemeta = $this->deletefilemetadata();
+         $delolddokumente = $this->deleteOldDokumente();
          
-         if($del90 && $delberatung99 && $delabschl && $deldoks && $delfks && $delhistorie) {             
+         if($del90 && $delberatung99 && $delabschl && $deldoks && $delfks && $delhistorie && $delolddokumente) {             
              return true;
          } else {
              return false;
@@ -261,4 +262,26 @@ class Task extends AbstractTask {
          
          return true;
      }    
+
+
+
+     /**
+      * Executes the delete-query for documents 
+      * Markiere in der Dokumente-Tabelle alle Einträge, die älter als 1095 Tage sind, als deleted
+      *
+      * @return bool
+      */
+     protected function deleteOldDokumente() {
+         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable('tx_iqtp13db_domain_model_dokument');
+         $queryBuilder->getRestrictions()->removeAll();
+         
+         $dateold = strtotime('-1095 day');
+         
+         $queryBuilder->update('tx_iqtp13db_domain_model_dokument')
+         ->where($queryBuilder->expr()->lt('tstamp',$queryBuilder->createNamedParameter($dateold, Connection::PARAM_INT)))
+         ->set('deleted', 1)
+         ->executeStatement();
+         
+         return true;
+     }
 }
