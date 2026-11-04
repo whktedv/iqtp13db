@@ -26,14 +26,10 @@
 				</f:security.ifHasRole>
 				<f:security.ifHasRole role="Webapp Admin RP"> 
 				<f:then>
-					<div class="filter-item filter-item--small"><f:form.select name="filterbundesland" id="exportfilterselectbundesland" options="0" optionValueField="bundesland" optionLabelField="bundesland" prependOptionValue="Rheinland-Pfalz" prependOptionLabel="Rheinland-Pfalz" value="{filterbundesland}"/></div>
-					<f:form.hidden value="1" name="filteranonym" />
+					<div class="filter-item filter-item--small"><f:form.select name="filterbundesland" id="exportfilterselectbundesland" options="0" optionValueField="bundesland" optionLabelField="bundesland" prependOptionValue="Rheinland-Pfalz" prependOptionLabel="Rheinland-Pfalz" value="{filterbundesland}"/></div>					
 				</f:then>
-				<f:else>
-					<div class="filter-item filter-item--small"><label>Anonym und gekürzt: </label><f:form.checkbox id="exportfiltercheckanonym" value="1" name="filteranonym" checked="{filteranonym} == 1" /></div>	
-				</f:else>
 				</f:security.ifHasRole>
-				 
+				<div class="filter-item filter-item--small"><label>Anonym und gekürzt: </label><f:form.checkbox id="exportfiltercheckanonym" value="1" name="filteranonym" checked="{filteranonym} == 1" /></div>				 
 				<div class="filter-item filter-item--small"><label>von:</label> <f:form.textfield size="10" id="datepickerfiltervon" value="{filtervon}" name="filtervon" /></div>
 				<div class="filter-item filter-item--small"><label>bis:</label> <f:form.textfield size="10" id="datepickerfilterbis" value="{filterbis}" name="filterbis" /></div>				
 				<div class="filter-item filter-item--small"><label>Status:</label> <f:form.select id="exportfilterselect" value="{filterberatungsstatus}" name="filterberatungsstatus" options="{settings.filterberatungsstatus}" optionValueField="key" optionLabelField="value" /></div>
