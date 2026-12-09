@@ -1029,14 +1029,15 @@ class TeilnehmerController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContr
                     . '<hr>' 
                     . \TYPO3\CMS\Extbase\Utility\LocalizationUtility::translate('anredemail', 'Iqtp13db', NULL, 'en') . $teilnehmer->getVorname(). ' ' . $teilnehmer->getNachname() . ','
                     . \TYPO3\CMS\Extbase\Utility\LocalizationUtility::translate('mailtext', 'Iqtp13db', NULL, 'en') 
-                    . \TYPO3\CMS\Extbase\Utility\LocalizationUtility::translate('mailtextcustom', 'Iqtp13db', NULL, 'en');
-            $mailtext = str_replace("UIDNUMMER", $teilnehmer->getUid(), $mailtext);
+                    . \TYPO3\CMS\Extbase\Utility\LocalizationUtility::translate('mailtextcustom', 'Iqtp13db', NULL, 'en');            
         } else {
             $mailtext = \TYPO3\CMS\Extbase\Utility\LocalizationUtility::translate('anredemail', 'Iqtp13db', NULL, 'de') . $teilnehmer->getVorname(). ' ' . $teilnehmer->getNachname() . ','
                     . \TYPO3\CMS\Extbase\Utility\LocalizationUtility::translate('mailtext', 'Iqtp13db', NULL, 'de') 
                     . '<br>' 
-                    . $custommailtext;
+                    . $custommailtext;            
         }
+
+        $mailtext = str_replace("UIDNUMMER", $teilnehmer->getUid(), $mailtext);
 
         $datenberatungsstelle = $zugewieseneberatungsstelle != NULL ? $zugewieseneberatungsstelle[0]->getDescription() : '';
         if($datenberatungsstelle != '') $kontaktlabel = \TYPO3\CMS\Extbase\Utility\LocalizationUtility::translate('kontaktberatungsstelle', 'Iqtp13db');
