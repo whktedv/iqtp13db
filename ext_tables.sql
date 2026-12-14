@@ -292,14 +292,14 @@ CREATE TABLE fe_groups (
     nichtiq                     INT UNSIGNED DEFAULT 0,
     bundesland                  VARCHAR(255) DEFAULT '' NOT NULL,
     generalmail                 VARCHAR(255) DEFAULT '' NOT NULL,
-    plzlist                     TEXT NOT NULL,   
-    keywordlist                 TEXT NOT NULL,
+    plzlist                     TEXT DEFAULT '' NOT NULL,   
+    keywordlist                 TEXT DEFAULT '' NOT NULL,
     beratungsarten              VARCHAR(255) DEFAULT '' NOT NULL,
     einwilligungserklaerungsseite INT DEFAULT 0,
-    avadresse                   TEXT NOT NULL,
-    custominfotextmail          TEXT NOT NULL,
-    custominfotextstart         TEXT NOT NULL,
-    custominfotexteditextern    TEXT NOT NULL,
+    avadresse                   TEXT DEFAULT '' NOT NULL,
+    custominfotextmail          TEXT DEFAULT '' NOT NULL,
+    custominfotextstart         TEXT DEFAULT '' NOT NULL,
+    custominfotexteditextern    TEXT DEFAULT '' NOT NULL,
     customlogourl               VARCHAR(255) DEFAULT '' NOT NULL
 );
 
