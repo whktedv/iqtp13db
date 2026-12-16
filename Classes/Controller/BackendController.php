@@ -749,7 +749,7 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
             $this->user->setKey('ses', 'listerstberatungorder', $order);
         }
         
-        $teilnehmer = $this->setfilter(3, $valArray, $orderby, $order, 0, 9999);
+        $teilnehmer = $this->setfilter(3, $valArray, $orderby, $order, 0, 4999);
         
         // Wegen Bug in Paginator, der nicht mit Custom SQL Queryresults funktioniert, werden hier alle gefilterten Einträge auf einer Seite dargestellt. Queryresultpaginator hat dann keine Auswahl an Datensätzen, sondern alle.
         $anzperpag = $this->user->getKey('ses', 'filtermodus') == '1' ? 20 : 20;
@@ -876,10 +876,10 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
             $this->user->setKey('ses', 'listarchivorder', $order);
         }
         
-        $teilnehmer = $this->setfilter(4, $valArray, $orderby, $order, 0, 9999);
+        $teilnehmer = $this->setfilter(4, $valArray, $orderby, $order, 0, 4999);
         
         // Wegen Bug in Paginator, der nicht mit Custom SQL Queryresults funktioniert, werden hier alle gefilterten Einträge auf einer Seite dargestellt. Queryresultpaginator hat dann keine Auswahl an Datensätzen, sondern alle.
-        $anzperpag = $this->user->getKey('ses', 'filtermodus') == '1' ? 25 : 25;
+        $anzperpag = $this->user->getKey('ses', 'filtermodus') == '1' ? 20 : 20;
         
         $currentPage = $this->request->hasArgument('currentPage') ? $this->request->getArgument('currentPage') : $currentPage;
         if(is_array($teilnehmer)) {
