@@ -29,6 +29,19 @@ class FolgekontaktRepository extends \TYPO3\CMS\Extbase\Persistence\Repository
         
         return $query;
     }
+
+    /**
+     * @param $niqbid
+     */
+    public function find4PaginatedList($niqbid, $tnarraypag)
+    {
+        $query = $this->createQuery();
+        $query->statement("SELECT a.* FROM tx_iqtp13db_domain_model_folgekontakt as a LEFT JOIN tx_iqtp13db_domain_model_teilnehmer as b ON a.teilnehmer = b.uid WHERE
+                a.deleted = 0 AND b.niqidberatungsstelle LIKE '$niqbid' AND a.teilnehmer IN (".implode(', ', $tnarraypag).") ORDER BY STR_TO_DATE(a.datum, '%Y-%m-%d') ");
+        $query = $query->execute();
+        
+        return $query;
+    }
     
     /**
      * @param $niqbid
