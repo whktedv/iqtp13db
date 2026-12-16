@@ -767,8 +767,7 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
         $anzfolgekontakte = array();
         $summeberatungsdauer = array();
         $abschluesse = array();
-        
-        $folgekontakte = $this->folgekontaktRepository->findAll4List($this->niqbid);
+                
         $berufeliste = $this->berufeRepository->findAllOrdered('de');
                 
         $tnuidarray = array();
@@ -778,6 +777,7 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
         $abschluesserepo = $this->abschlussRepository->findByTnByUidarray($tnuidarray);
         
         $abschluesse = array();
+        $tnpagarray = array();
         for($j=0; $j < count($teilnehmerpag); $j++) {
             $fk4tn = $this->folgekontaktRepository->findByTeilnehmer($teilnehmerpag[$j]->getUid());
             $anzfolgekontakte[$j] = count($fk4tn);
@@ -790,7 +790,10 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
                     $abschluesse[$j][] = $ab;
                 }
             }
+            $tnpagarray[] = $teilnehmerpag[$j]->getUid();
         }
+        
+        $folgekontakte = $this->folgekontaktRepository->find4PaginatedList($this->niqbid, $tnpagarray);
         
         $staaten = $this->staatenRepository->findByLangisocode('de');
         
@@ -901,8 +904,9 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
         $abschluesserepo = $this->abschlussRepository->findByTnByUidarray($tnuidarray);
         
         $abschluesse = array();
+        $tnpagarray = array();
         for($j=0; $j < count($teilnehmerpag); $j++) {
-            $fk4tn = $this->folgekontaktRepository->findByTeilnehmer($teilnehmerpag[$j]->getUid());
+            $fk4tn = $this->folgekontaktRepository->findByTeilnehmer($teilnehmerpag[$j]->getUid());            
             $anzfolgekontakte[$j] = count($fk4tn);
             $summebdauerfk = 0;
             foreach($fk4tn as $singlefk) $summebdauerfk = $summebdauerfk + floatval(str_replace(',','.',$singlefk->getBeratungsdauer()));
@@ -913,9 +917,10 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
                     $abschluesse[$j][] = $ab;
                 }
             }
+            $tnpagarray[] = $teilnehmerpag[$j]->getUid();
         }
         
-        $folgekontakte = $this->folgekontaktRepository->findAll4List($this->niqbid);
+        $folgekontakte = $this->folgekontaktRepository->find4PaginatedList($this->niqbid, $tnpagarray);
         
         $berufeliste = $this->berufeRepository->findAllOrdered('de');
         $staaten = $this->staatenRepository->findByLangisocode('de');
@@ -1091,8 +1096,6 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
         }
         
         $alleteilnehmer = $this->setfilter(999, $searchparams, "beratungsstatus", "DESC", -1, 50);
-
-        $folgekontakte = $this->folgekontaktRepository->findAll4List($this->niqbid);
         
         $abschluesse = array();
         $anzfolgekontakte = array();
@@ -1100,6 +1103,7 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
         $tnuiddublette = $this->teilnehmerRepository->findDubletten4Angemeldetneu($this->niqbid);
         
         $j = 0;
+        $tnpagarray = array();
         foreach($alleteilnehmer as $key => $teilnehmer) {
             // Dublettenprüfung
             foreach($tnuiddublette as $tnuid) {
@@ -1124,8 +1128,11 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
                 $summeberatungsdauer[$teilnehmer->getUid()] = str_replace('.',',',floatval(str_replace(',','.',$teilnehmer->getBeratungsdauer())) + $summebdauerfk);
             }
             $j++;
+            $tnpagarray[] = $teilnehmer->getUid();
         }
         
+        $folgekontakte = $this->folgekontaktRepository->find4PaginatedList($this->niqbid, $tnpagarray);
+
         $berufeliste = $this->berufeRepository->findAllOrdered('de');
         $staaten = $this->staatenRepository->findByLangisocode('de');        
         foreach($staaten as $staat) {
